@@ -42,9 +42,9 @@
       "Livewell",
       "Washroom"
     ],
-    "half": 750,
-    "three_quarter": 925,
-    "full": 1150,
+    "half": 780,
+    "three_quarter": 1000,
+    "full": 1200,
     "quote": false,
     "images": [
       "28-century.jpg",
@@ -71,7 +71,7 @@
       "Twin 150 Mercury 4 stroke",
       "Built to fish & run"
     ],
-    "half": 975,
+    "half": 980,
     "three_quarter": 1200,
     "full": 1400,
     "quote": false,
@@ -98,9 +98,9 @@
       "Twin 150hp Yamaha outboards",
       "Small washroom"
     ],
-    "half": 775,
-    "three_quarter": 975,
-    "full": 1175,
+    "half": 780,
+    "three_quarter": 980,
+    "full": 1180,
     "quote": false,
     "images": [
       "915da488-7060-43c6-b094-ca45ffa97d1a.jpg",
@@ -132,9 +132,9 @@
       "Fishfinder",
       "Radio"
     ],
-    "half": 800,
-    "three_quarter": 1000,
-    "full": 1200,
+    "half": 780,
+    "three_quarter": 980,
+    "full": 1180,
     "quote": false,
     "images": [
       "30-custom-cc-1-v2.jpg",
@@ -255,9 +255,9 @@
       "Twin Cummings diesel engines",
       "Washroom"
     ],
-    "half": 950,
-    "three_quarter": 1250,
-    "full": 1450,
+    "half": 1000,
+    "three_quarter": 1300,
+    "full": 1500,
     "quote": false,
     "images": [
       "31_gamefisherfb.jpg",
@@ -283,9 +283,9 @@
       "450hp Turbo Diesel",
       "Small Washroom"
     ],
-    "half": 1050,
-    "three_quarter": 1350,
-    "full": 1550,
+    "half": 1100,
+    "three_quarter": 1400,
+    "full": 1600,
     "quote": false,
     "images": [
       "31_-hopper.jpg",
@@ -303,7 +303,7 @@
     "top": true,
     "top_label": "Top offshore boat",
     "washroom": true,
-    "priced_for": 4,
+    "priced_for": 6,
     "max_pax": 8,
     "features": [
       "A/C",
@@ -341,9 +341,9 @@
       "Full Electronics",
       "Top Quality Tackle"
     ],
-    "half": 1250,
-    "three_quarter": 1750,
-    "full": 1950,
+    "half": 1380,
+    "three_quarter": 1900,
+    "full": 2100,
     "quote": false,
     "images": [
       "franks-35_.jpg",
