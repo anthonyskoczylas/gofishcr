@@ -150,7 +150,7 @@ def footer(root):
 <div><h4>Book</h4><ul><li><a href="{root}charters/">Fishing charters</a></li><li><a href="{root}adventures/">Adventures</a></li><li><a href="{root}charters/?base=Tamarindo">Tamarindo boats</a></li><li><a href="{root}charters/?base=Flamingo">Flamingo boats</a></li><li><a href="{root}book.html">Trip planner</a></li><li><a href="{root}discover/cancellation-policy.html">Cancellation policy</a></li></ul></div>
 <div><h4>Discover</h4><ul><li><a href="{root}discover/about-us.html">About us</a></li><li><a href="{root}discover/fish-seasons.html">Fish &amp; seasons</a></li><li><a href="{root}discover/crews-equipment.html">Crews &amp; equipment</a></li><li><a href="{root}discover/guanacaste-fishing.html">Why fish Tamarindo</a></li><li><a href="{root}dining/">Where to eat</a></li><li><a href="{root}discover/weather.html">Weather</a></li><li><a href="{root}blog/">Blog</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="tel:{PHONE_TEL}">{PHONE} (toll-free)</a></li><li><a href="tel:{PHONE_CR_TEL}">{PHONE_CR}</a> (Costa Rica)</li><li data-wa><a href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1em;height:1em;vertical-align:-.12em;margin-right:.45em"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.26-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.71 2.74 4.22 3.74 2.08.82 2.5.66 2.96.62.45-.04 1.47-.6 1.68-1.18.2-.58.2-1.07.15-1.18-.07-.1-.23-.16-.48-.28-.25-.13-1.47-.73-1.7-.81-.22-.08-.39-.13-.56.12-.16.25-.63.81-.78.97-.14.17-.29.19-.54.06-.24-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.37-1.71-.14-.24-.01-.38.11-.5.11-.12.25-.29.37-.44s.16-.25.24-.42c.08-.17.04-.31-.02-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42z"/></svg>Call or text us on WhatsApp</a></li><li>Mon–Sat 8:00am–6:00pm</li><li>Playa Tamarindo &amp; Playa Flamingo<br>Costa Rica 50309</li></ul></div>
-</div><div class="bottom"><span>&copy; {datetime.date.today().year} Go Fish Costa Rica. All billfish released. Prices in USD, subject to change.</span><span>Site by <a href="https://tradewindcrm.com" target="_blank" rel="noopener">Tradewind</a></span></div></div></footer>'''
+</div><div class="bottom"><span>&copy; {datetime.date.today().year} Go Fish Costa Rica. All billfish released. Prices in USD, subject to change.</span><span><a href="{root}discover/privacy.html">Privacy</a> &middot; <a href="{root}discover/terms.html">Terms</a></span><span>Site by <a href="https://tradewindcrm.com" target="_blank" rel="noopener">Tradewind</a></span></div></div></footer>'''
 
 def page(root, title, desc, body, light=False, extra_head='', bookbar=''):
     return f'''<!DOCTYPE html>
@@ -159,7 +159,7 @@ def page(root, title, desc, body, light=False, extra_head='', bookbar=''):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(html.unescape(title))}</title>
 <meta name="description" content="{E(html.unescape(desc))}">
-<link rel="icon" type="image/svg+xml" href="{root}img/logo.svg">
+<link rel="icon" type="image/svg+xml" href="{root}img/logo.svg"><link rel="apple-touch-icon" href="{root}img/apple-touch-icon.png">
 <meta property="og:title" content="{E(html.unescape(title))}"><meta property="og:description" content="{E(html.unescape(desc))}"><meta property="og:image" content="https://gofishcr.com/img/og-card.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -594,6 +594,41 @@ def discover():
 <p>Questions about any of this? Email <a href="mailto:{EMAIL}">{EMAIL}</a> or call toll-free <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
 <p><a class="btn btn-primary" href="{r}book.html">Plan my trip</a></p>''')
 
+    # 12-17 site checklist: plain-English Privacy + Terms, same look as the cancellation policy
+    simple('privacy', 'Privacy', 'What happens to the details you send us, in plain English.', 'flamingo-marina.jpg', f'''
+<p class="lede">We only get what you choose to send us, and we use it to plan and run your trip.</p>
+<h2>What we collect</h2>
+<ul><li><b>Trip requests.</b> When you send a request for a boat, tour or whole trip, we get the details you fill in: your name, email, phone, dates, group size, pickup spot and notes. Our booking system emails them to the Go Fish team and sends you a copy as your confirmation.</li>
+<li><b>WhatsApp and email.</b> If you choose WhatsApp or email instead, your request opens in that app and goes out only when you hit send.</li>
+<li><b>Calls and messages.</b> If you call, text or email us, we see your number or email and whatever you write.</li></ul>
+<h2>How we use it</h2>
+<p>To answer you, check availability, book your boats and tours, and keep in touch about your trip. To book a trip we share the details it needs (like names, dates, group size and pickup spot) with the captain or tour operator running it. We don't sell your information.</p>
+<h2>Saved on your device</h2>
+<p>The trip planner remembers what you've added in your own browser, so your plan is still there when you come back. It stays on your device, and clearing your browser data removes it.</p>
+<h2>Cookies and tracking</h2>
+<p>This website doesn't set cookies, run ads or use tracking tools. The fonts load from Google Fonts, so Google may see your device's IP address when a page loads. If you use the map to set a pickup spot, the map and place search come from OpenStreetMap. Links to Instagram, Facebook, Google and WhatsApp take you to those services, which have their own policies.</p>
+<h2>Questions or changes</h2>
+<p>Want to see, fix or delete what you've sent us? Email <a href="mailto:{EMAIL}">{EMAIL}</a> or call toll-free <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
+<p class="small muted">Last updated December 17, 2026.</p>''')
+
+    simple('terms', 'Terms', 'The terms for using this website, in plain English.', 'beach_sunset.jpg', f'''
+<p class="lede">These terms cover using this website. Refunds and weather calls are in our <a href="{r}discover/cancellation-policy.html">cancellation policy</a>.</p>
+<h2>Requests are not bookings</h2>
+<p>Sending a request through this site doesn't book a boat or tour. We confirm availability and payment details with you first, and your trip is booked once we've both confirmed it.</p>
+<h2>Prices and details</h2>
+<p>Prices are in US dollars and can change. Boat details, trip times and photos are a guide. We confirm the details of your trip with you before it's booked.</p>
+<h2>Who runs the trips</h2>
+<p>Go Fish Costa Rica is a booking agency. We book charters and tours with local captains, boat owners and tour operators, who run the trips.</p>
+<h2>Cancellations</h2>
+<p>Cancellations, late arrivals and weather calls follow our <a href="{r}discover/cancellation-policy.html">cancellation policy</a>.</p>
+<h2>Our content</h2>
+<p>The text and photos on this site belong to Go Fish Costa Rica or the people who took them. Please ask before using them.</p>
+<h2>Other websites</h2>
+<p>Links to other sites, like restaurants, maps and social media, are for your convenience. We don't control those sites.</p>
+<h2>Questions</h2>
+<p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> or call toll-free <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p>
+<p class="small muted">Last updated December 17, 2026.</p>''')
+
     body = page_hero(r, 'Contact us', 'We would love to hear from you. Steve &amp; Liisa Quinn.', 'costaricajaco.jpg', [('Home', r+'index.html'), ('Discover', r+'discover/'), ('Contact', None)]) + f'''
 <section><div class="wrap contact"><div class="info">
 <div><h4>Email</h4><a href="mailto:{EMAIL}">{EMAIL}</a></div>
@@ -736,7 +771,7 @@ def extras():
     r = ''
     body = f'<header class="page-hero" style="min-height:70vh;display:flex;align-items:center"><img class="bg" src="{r}img/{img("sloth.jpg")}" alt=""><div class="wrap"><div class="kicker" style="color:var(--sand)">404</div><h1>That one got away.</h1><p>The page you are after has moved or never existed. The fish are still here though.</p><div class="hero-actions"><a class="btn btn-sand" href="{r}index.html">Back to the beach</a><a class="btn btn-ghost" href="{r}charters/">See the fleet</a></div></div></header>'
     write('404.html', page(r, 'Page not found | Go Fish Costa Rica', 'Page not found.', body))
-    urls = ['', 'charters/', 'adventures/', 'dining/', 'discover/', 'gallery.html', 'blog/', 'book.html', 'trip.html'] + [f'charters/{b["slug"]}.html' for b in FLEET] + [f'adventures/{a["slug"]}.html' for a in ADV] + [f'dining/{d["slug"]}.html' for d in DINING] + [f'discover/{s}.html' for s in ['about-us','our-pledge-to-you','crews-equipment','fish-seasons','guanacaste-fishing','weather','cancellation-policy','contact-us']] + [f'blog/{p["slug"]}.html' for p in BLOG]
+    urls = ['', 'charters/', 'adventures/', 'dining/', 'discover/', 'gallery.html', 'blog/', 'book.html', 'trip.html'] + [f'charters/{b["slug"]}.html' for b in FLEET] + [f'adventures/{a["slug"]}.html' for a in ADV] + [f'dining/{d["slug"]}.html' for d in DINING] + [f'discover/{s}.html' for s in ['about-us','our-pledge-to-you','crews-equipment','fish-seasons','guanacaste-fishing','weather','cancellation-policy','contact-us','privacy','terms']] + [f'blog/{p["slug"]}.html' for p in BLOG]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'<url><loc>https://gofishcr.com/{u}</loc></url>' for u in urls) + '\n</urlset>\n')
     write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://gofishcr.com/sitemap.xml\n')
     write('version.json', json.dumps({'build': BUILD}) + '\n')
