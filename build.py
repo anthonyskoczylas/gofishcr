@@ -657,6 +657,15 @@ def gallery():
     return len(ims)
 
 # ---------------------------------------------------------------- BLOG
+def rich(t, r):
+    """Blog text with [words](address) as real links. Addresses without http / tel / mailto are pages of this site."""
+    out = ''; last = 0
+    for m in re.finditer(r'\[([^\]]+)\]\(((?:[^()\s]|\([^()]*\))+)\)', t):
+        url = m[2]; away = url.startswith('http')
+        if not re.match(r'(https?:|tel:|mailto:)', url): url = r + url
+        out += E(t[last:m.start()]) + f'<a href="{E(url)}"' + (' target="_blank" rel="noopener"' if away else '') + f'>{E(m[1])}</a>'; last = m.end()
+    return out + E(t[last:])
+
 def blog():
     r = '../'
     def card(p):
@@ -669,8 +678,11 @@ def blog():
     for i, p in enumerate(BLOG):
         content = ''
         for q in p['paras']:
-            if len(q) < 90 and not q.endswith('.') and not q.endswith('!') and not q.endswith('?') and not q.endswith(':') and len(q.split()) <= 12 and not re.match(r'^\d', q): content += f'<h3>{E(q)}</h3>'
-            else: content += f'<p>{E(q)}</p>'
+            head = re.match(r'#{2,}\s*(.+)$', q)
+            if head: content += f'<h3>{E(head[1])}</h3>'
+            elif re.search(r'\]\(\S+\)', q): content += f'<p>{rich(q, r)}</p>'
+            elif len(q) < 90 and not q.endswith('.') and not q.endswith('!') and not q.endswith('?') and not q.endswith(':') and len(q.split()) <= 12 and not re.match(r'^\d', q): content += f'<h3>{E(q)}</h3>'
+            else: content += f'<p>{rich(q, r)}</p>'
         nxt = BLOG[i+1] if i+1 < len(BLOG) else BLOG[0]
         body = f'''<header class="page-hero"><img class="bg" src="{r}img/{img(p['image'])}" alt=""><div class="wrap"><div class="crumbs"><a href="{r}index.html">Home</a><span>/</span><a href="{r}blog/">Blog</a></div><div class="kicker" style="color:var(--sand)">{p['date']}</div><h1 style="font-size:clamp(32px,4.6vw,56px);max-width:22ch">{E(p['title'])}</h1></div></header>
 <section><div class="wrap-n prose">{content}
@@ -777,7 +789,12 @@ def extras():
     write('version.json', json.dumps({'build': BUILD}) + '\n')
     # Old-site addresses that have no matching page in the new build -> instant redirect
     for src, dst in [('reservation.html', 'book.html'), ('discover/blog.html', 'blog/'), ('locations/tamarindo.html', 'discover/guanacaste-fishing.html'),
-                     ('locations/flamingo.html', 'discover/guanacaste-fishing.html'), ('locations/index.html', 'discover/guanacaste-fishing.html'), ('sitemap.html', 'index.html')] + [(f'charters/{b["slug"]}.html', 'charters/') for b in FLEET_ALL if b.get('archived')]:
+                     ('locations/flamingo.html', 'discover/guanacaste-fishing.html'), ('locations/index.html', 'discover/guanacaste-fishing.html'), ('sitemap.html', 'index.html'),
+                     # retired boats, restaurant and pages of the site before this one (Tyler's list, 12-24)
+                     ('charters/27-escapade.html', 'charters/'), ('charters/30-custom-built-center-console.html', 'charters/'), ('charters/32-blackfin.html', 'charters/'),
+                     ('charters/32-phoenix.html', 'charters/'), ('charters/50-viking.html', 'charters/'), ('dining/longboard-bbq.html', 'dining/'),
+                     ('about-us/index.html', 'discover/about-us.html'), ('scuba-diving/index.html', 'adventures/snorkeling.html'), ('guanacaste-fishing/index.html', 'discover/guanacaste-fishing.html'),
+                     ('costa-rica/adventures-ziplining-atv-catamaran/index.html', 'adventures/'), ('costa-rica-sport-fishing-page/index.html', 'charters/')] + [(f'charters/{b["slug"]}.html', 'charters/') for b in FLEET_ALL if b.get('archived')]:
         write(src, f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/{dst}"><link rel="canonical" href="https://gofishcr.com/{dst}"><meta name="robots" content="noindex,follow"><title>Redirecting</title></head><body><a href="/{dst}">Continue</a></body></html>')
 
 if __name__ == '__main__':
