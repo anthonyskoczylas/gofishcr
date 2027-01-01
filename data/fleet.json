@@ -295,6 +295,36 @@
     ]
   },
   {
+    "slug": "33-albemarle",
+    "name": "33' Albemarle",
+    "locations": [
+      "Tamarindo"
+    ],
+    "top": false,
+    "top_label": "",
+    "washroom": true,
+    "priced_for": 4,
+    "max_pax": 5,
+    "features": [
+      "Enclosed air-conditioned cabin",
+      "Private toilet",
+      "Bed",
+      "Fridge"
+    ],
+    "half": 1250,
+    "three_quarter": 1650,
+    "full": 1900,
+    "quote": false,
+    "images": [
+      "33-albemarle-1.jpg",
+      "33-albemarle-2.jpg",
+      "33-albemarle-3.jpg",
+      "33-albemarle-4.jpg",
+      "33-albemarle-5.jpg",
+      "33-albemarle-6.jpg"
+    ]
+  },
+  {
     "slug": "35-cabo",
     "name": "35' Cabo Express",
     "locations": [
